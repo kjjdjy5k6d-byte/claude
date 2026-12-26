@@ -1,0 +1,20 @@
+"""Fotoğraftaki kare: kapıdan girerken, evin içinden çekilmiş sen."""
+import sys; sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+from ortak import *
+temizle(); ayar(720, 810, 96, "0a0f1c", .6)
+z = ahsap("zemin", "3a2114", "6e4426", (10, 1.2, 10), .28); d = mat("duvar", "2f4a48", .8); pr = mat("pervaz", "c9b48c", .5); kp = mat("kapi", "5e1f1d", .4); hd = mat("hol", "6f7fa6", .8)
+kutu((4, 6, .1), (0, 1, -.05), z, 0); kutu((4, .1, .1), (0, 0, .05), pr, .01)
+kutu((1.5, .12, 2.7), (-1.22, 3, 1.35), d, 0); kutu((1.5, .12, 2.7), (1.22, 3, 1.35), d, 0); kutu((1, .12, .6), (0, 3, 2.42), d, 0)
+kutu((.1, 5, 2.7), (-1.55, .8, 1.35), d, 0); kutu((.1, 5, 2.7), (1.55, .8, 1.35), d, 0)
+for x in (-.5, .5): kutu((.08, .16, 2.15), (x, 2.97, 1.07), pr)
+kutu((1.08, .16, .08), (0, 2.97, 2.14), pr)
+for x in (-1.0, 1.0): kutu((.92, .03, .12), (x, 2.93, .06), pr)
+kutu((3, .1, 2.8), (0, 4.6, 1.4), hd, 0); kutu((.1, 1.6, 2.8), (-1.2, 3.8, 1.4), hd, 0); kutu((.1, 1.6, 2.8), (1.2, 3.8, 1.4), hd, 0); kutu((3, 1.6, .06), (0, 3.85, 0), mat("mermer", "8a93a8", .2), 0)
+kutu((.05, .85, 2.05), (.47, 2.5, 1.03), kp, .008); boru([(.43, 2.18, 1.02), (.38, 2.18, 1.02), (.38, 2.28, 1.02)], .011, mat("pirinc", "d8a546", .25, 1))
+# duvarda çerçeve, vestiyer, ayakkabı
+kutu((.4, .03, .5), (-1.1, 2.92, 1.55), mat("cer", "8a5a2c", .4)); kutu((.33, .035, .43), (-1.1, 2.918, 1.55), mat("tab", "b56a45", .8)); kutu((.35, .3, .75), (1.2, 2.72, .38), ahsap("komodin", "4a2c1a", "7a4c2a"))
+torna([(0, 0), (.06, 0), (.075, .06), (.05, .15), (.035, .2), (.045, .22)], (1.2, 2.7, .755), mat("vazo", "39637a", .2))
+insan((0, 2.82, 0), 0).scale = (.9, 1, 1.02)
+lamba("AREA", (.1, 4.35, 2.5), 52, "b9d0ff", .7, (0, 2.5, .6)); lamba("AREA", (0, 4.2, 1.5), 16, "c6dcff", .9, (0, 2.7, 1.3)); lamba("POINT", (-.8, .6, 2.1), 20, "ffc592", .12)
+kamera((-.32, -.55, 1.62), (.0, 2.9, 1.1), 40)
+s = bpy.context.scene; s.render.filepath = os.path.join(GECICI, "foto.hdr"); bpy.ops.render.render(write_still=True)
